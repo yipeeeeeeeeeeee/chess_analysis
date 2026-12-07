@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friends | Chess Analytics</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <a href="index.html" class="logo">Chess Analytics</a>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="analysis.html">Analysis</a>
+            <a href="coach.html">Coach</a>
+            <a href="puzzles.html">Puzzles</a>
+            <a href="lessons.html">Lessons</a>
+            <a href="history.html">Game History</a>
+            <a href="openings.html">Opening Explorer</a>
+            <a href="friends.html" class="active">Friends</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+        <a href="../index.html">Log Out</a>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-header">
+            <h1>Friends</h1>
+            <p>Compare progress and challenge your friends.</p>
+        </header>
+
+        <section class="card">
+            <h2>Add a Friend</h2>
+            <input type="text" id="friend-username"
+                placeholder="Enter username">
+            <button id="add-friend" class="primary-button">
+                Add Friend
+            </button>
+        </section>
+
+        <section class="card">
+            <h2>Your Friends</h2>
+            <div id="friend-list">
+                No friends added yet.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Leaderboard</h2>
+            <div id="leaderboard">
+                The leaderboard will appear here.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Challenges</h2>
+            <div id="challenges">
+                Friendly puzzle challenges will appear here.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Shared Game Analysis</h2>
+            <div id="shared-games">
+                Shared games and comments will appear here.
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../js/friends.js"></script>
+</body>
+</html>

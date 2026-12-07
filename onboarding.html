@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup Your Profile | Chess Analytics</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+<header class="auth-header">
+    <a href="index.html" class="logo">Chess Analytics</a>
+</header>
+
+<main class="auth-container">
+    <section class="auth-card">
+        <h1 class="auth-heading">Let's Get Started</h1>
+        <p>Tell us a little about your chess experience.</p>
+
+        <form id="onboarding-form">
+            <div class="form-group">
+                <label for="experience">Experience level</label>
+                <select id="experience" required>
+                    <option value="">Select your experience</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="rating">Approximate chess rating</label>
+                <input type="number" id="rating" min="0"
+                    max="3500" placeholder="Example: 1200">
+            </div>
+
+            <div class="form-group">
+                <label for="goal">Main improvement goal</label>
+                <select id="goal">
+                    <option value="tactics">Improve tactics</option>
+                    <option value="openings">Learn openings</option>
+                    <option value="endgames">Improve endgames</option>
+                    <option value="consistency">Become more consistent</option>
+                    <option value="overall">Improve overall</option>
+                </select>
+            </div>
+
+            <button type="submit" class="primary-button">
+                Finish Setup
+            </button>
+        </form>
+
+        <p class="auth-switch">
+            <a href="dashboard/index.html">Skip for now</a>
+        </p>
+    </section>
+</main>
+
+<script src="js/onboarding.js"></script>
+</body>
+</html>

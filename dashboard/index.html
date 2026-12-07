@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Chess Analytics</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <a href="index.html" class="logo">Chess Analytics</a>
+
+        <nav>
+            <a href="index.html" class="active">Dashboard</a>
+            <a href="analysis.html">Analysis</a>
+            <a href="coach.html">Coach</a>
+            <a href="puzzles.html">Puzzles</a>
+            <a href="lessons.html">Lessons</a>
+            <a href="history.html">Game History</a>
+            <a href="openings.html">Opening Explorer</a>
+            <a href="friends.html">Friends</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+
+        <a href="../index.html">Log Out</a>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your chess progress.</p>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+
+            <article class="card">
+                <h3>Games Played</h3>
+                <p id="games-played">0</p>
+            </article>
+
+            <article class="card">
+                <h3>Games Analyzed</h3>
+                <p id="games-analyzed">0</p>
+            </article>
+
+            <article class="card">
+                <h3>Average Accuracy</h3>
+                <p id="average-accuracy">0%</p>
+            </article>
+
+            <article class="card">
+                <h3>Connected Accounts</h3>
+                <p id="connected-accounts">0</p>
+            </article>
+
+        </section>
+
+        <section class="card">
+            <h2>What Should I Work On Today?</h2>
+            <p id="daily-recommendation">
+                Analyze some games to receive personalized recommendations.
+            </p>
+            <a href="coach.html" class="primary-button">Visit Coach</a>
+        </section>
+
+        <section class="card">
+            <h2>Opening Distribution</h2>
+            <p>Your most frequently played openings will appear here.</p>
+            <div id="opening-chart">
+                Opening chart coming soon.
+            </div>
+            <a href="openings.html">Explore your openings</a>
+        </section>
+
+        <section class="card">
+            <h2>Recent Games</h2>
+            <div id="recent-games">
+                <p>No games imported yet.</p>
+            </div>
+            <a href="history.html">View all games</a>
+        </section>
+
+        <section class="card">
+            <h2>Player DNA</h2>
+            <p>Your chess strengths and weaknesses will appear here.</p>
+            <div id="player-dna">
+                Not enough data yet.
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="../js/dashboard.js"></script>
+<script src="../js/statistics.js"></script>
+<script src="../js/player-dna.js"></script>
+<script src="../js/coach.js"></script>
+</body>
+</html>

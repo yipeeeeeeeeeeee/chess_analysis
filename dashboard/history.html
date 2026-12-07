@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game History | Chess Analytics</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <a href="index.html" class="logo">Chess Analytics</a>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="analysis.html">Analysis</a>
+            <a href="coach.html">Coach</a>
+            <a href="puzzles.html">Puzzles</a>
+            <a href="lessons.html">Lessons</a>
+            <a href="history.html" class="active">Game History</a>
+            <a href="openings.html">Opening Explorer</a>
+            <a href="friends.html">Friends</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+        <a href="../index.html">Log Out</a>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-header">
+            <h1>Game History</h1>
+            <p>Browse and review your imported chess games.</p>
+        </header>
+
+        <section class="card">
+            <h2>Import Games</h2>
+            <label for="game-platform">Platform</label>
+            <select id="game-platform">
+                <option value="chess.com">Chess.com</option>
+                <option value="lichess">Lichess</option>
+            </select>
+
+            <label for="chess-username">Chess username</label>
+            <input type="text" id="chess-username"
+                placeholder="Enter your chess username">
+
+            <button id="import-games" class="primary-button">
+                Import Games
+            </button>
+
+            <p id="import-status">
+                Game importing will be connected to the backend later.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Filter Games</h2>
+
+            <label for="result-filter">Result</label>
+            <select id="result-filter">
+                <option value="all">All Results</option>
+                <option value="win">Wins</option>
+                <option value="draw">Draws</option>
+                <option value="loss">Losses</option>
+            </select>
+
+            <label for="platform-filter">Platform</label>
+            <select id="platform-filter">
+                <option value="all">All Platforms</option>
+                <option value="chess.com">Chess.com</option>
+                <option value="lichess">Lichess</option>
+            </select>
+
+            <label for="opening-filter">Opening</label>
+            <input type="text" id="opening-filter"
+                placeholder="Search openings">
+
+            <div id="game-history">
+                <p>No games imported yet.</p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../js/games.js"></script>
+<script src="../js/history.js"></script>
+</body>
+</html>

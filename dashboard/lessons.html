@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lessons | Chess Analytics</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <a href="index.html" class="logo">Chess Analytics</a>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="analysis.html">Analysis</a>
+            <a href="coach.html">Coach</a>
+            <a href="puzzles.html">Puzzles</a>
+            <a href="lessons.html" class="active">Lessons</a>
+            <a href="history.html">Game History</a>
+            <a href="openings.html">Opening Explorer</a>
+            <a href="friends.html">Friends</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+        <a href="../index.html">Log Out</a>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-header">
+            <h1>Lessons</h1>
+            <p>Build your chess knowledge step by step.</p>
+        </header>
+
+        <section class="card">
+            <h2>Recommended Lessons</h2>
+            <div id="recommended-lessons">
+                Lessons will be recommended based on your game history.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>All Lessons</h2>
+
+            <article class="lesson-item">
+                <h3>Opening Principles</h3>
+                <p>Learn how to develop pieces and control the center.</p>
+                <button class="lesson-complete" data-lesson="opening-principles">
+                    Mark Complete
+                </button>
+            </article>
+
+            <article class="lesson-item">
+                <h3>Tactical Patterns</h3>
+                <p>Recognize forks, pins, skewers, and discovered attacks.</p>
+                <button class="lesson-complete" data-lesson="tactical-patterns">
+                    Mark Complete
+                </button>
+            </article>
+
+            <article class="lesson-item">
+                <h3>Endgame Fundamentals</h3>
+                <p>Understand king activity and basic endgame techniques.</p>
+                <button class="lesson-complete" data-lesson="endgame-fundamentals">
+                    Mark Complete
+                </button>
+            </article>
+        </section>
+
+        <section class="card">
+            <h2>Your Progress</h2>
+            <p id="completed-lessons">Completed lessons: 0</p>
+        </section>
+    </main>
+</div>
+
+<script src="../js/lessons.js"></script>
+</body>
+</html>

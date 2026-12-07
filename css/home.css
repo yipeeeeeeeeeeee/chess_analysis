@@ -1,0 +1,270 @@
+/* ==============================
+   NAVIGATION
+================================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: var(--background-light);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo a {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-links .nav-button {
+    color: #101827;
+}
+
+
+/* ==============================
+   HERO SECTION
+================================= */
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 100px 8%;
+    min-height: 580px;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 620px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    font-size: 1.15rem;
+    max-width: 550px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+
+/* Hero Placeholder */
+
+.hero-image {
+    flex: 1;
+    max-width: 480px;
+}
+
+.chess-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 340px;
+    padding: 35px;
+    border-radius: 18px;
+    background: linear-gradient(
+        145deg,
+        #223c5b,
+        #142238
+    );
+    border: 1px solid var(--border);
+}
+
+.chess-placeholder span {
+    font-size: 6rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.chess-placeholder h2 {
+    font-size: 1.7rem;
+    margin-bottom: 10px;
+}
+
+
+/* ==============================
+   SECTION HEADINGS
+================================= */
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 55px;
+}
+
+.section-heading h2 {
+    margin-bottom: 15px;
+}
+
+.section-heading p:not(.eyebrow) {
+    font-size: 1.05rem;
+}
+
+
+/* ==============================
+   FEATURES
+================================= */
+
+.features {
+    padding: 90px 8%;
+    background-color: var(--background-light);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background-color: var(--background-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    transition: transform 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.feature-card h3 {
+    margin-bottom: 12px;
+    color: var(--primary);
+}
+
+.feature-card p {
+    font-size: 0.95rem;
+}
+
+
+/* ==============================
+   HOW IT WORKS
+================================= */
+
+.how-it-works {
+    padding: 100px 8%;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.step {
+    padding: 25px;
+    border-left: 2px solid var(--primary);
+    background-color: var(--background-light);
+    border-radius: 0 10px 10px 0;
+}
+
+.step-number {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.step h3 {
+    margin-bottom: 12px;
+}
+
+.step p {
+    font-size: 0.95rem;
+}
+
+
+/* ==============================
+   CALL TO ACTION
+================================= */
+
+.cta {
+    text-align: center;
+    padding: 85px 20px;
+    background: linear-gradient(
+        135deg,
+        #1b3552,
+        #142238
+    );
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.cta h2 {
+    margin-bottom: 18px;
+}
+
+.cta p {
+    margin-bottom: 28px;
+    font-size: 1.05rem;
+}
+
+
+/* ==============================
+   FOOTER
+================================= */
+
+footer {
+    background-color: #0b1220;
+    padding: 40px 8%;
+    text-align: center;
+}
+
+.footer-logo {
+    margin-bottom: 12px;
+}
+
+.footer-logo a {
+    color: var(--text);
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.copyright {
+    margin-top: 22px;
+    font-size: 0.85rem;
+    color: #718096;
+}

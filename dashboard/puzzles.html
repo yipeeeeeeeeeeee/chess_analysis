@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puzzles | Chess Analytics</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/puzzles.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <a href="index.html" class="logo">Chess Analytics</a>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="analysis.html">Analysis</a>
+            <a href="coach.html">Coach</a>
+            <a href="puzzles.html" class="active">Puzzles</a>
+            <a href="lessons.html">Lessons</a>
+            <a href="history.html">Game History</a>
+            <a href="openings.html">Opening Explorer</a>
+            <a href="friends.html">Friends</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+        <a href="../index.html">Log Out</a>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-header">
+            <h1>Puzzles</h1>
+            <p>Practice tactics based on your own games.</p>
+        </header>
+
+        <section class="card">
+            <h2>Your Daily Puzzles</h2>
+            <p id="daily-puzzle-count">No puzzles available yet.</p>
+        </section>
+
+        <section class="card">
+            <h2>Personalized Puzzles</h2>
+            <div id="personal-puzzles">
+                Analyze your games to generate puzzles from your mistakes.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Puzzle Practice</h2>
+            <div id="puzzle-board">
+                Chessboard will appear here.
+            </div>
+            <div id="puzzle-feedback"></div>
+            <button id="next-puzzle" class="primary-button">
+                Next Puzzle
+            </button>
+        </section>
+
+        <section class="card">
+            <h2>Puzzle Progress</h2>
+            <div id="puzzle-progress">
+                Your progress will appear here.
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../js/puzzles.js"></script>
+</body>
+</html>

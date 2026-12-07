@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opening Explorer | Chess Analytics</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <a href="index.html" class="logo">Chess Analytics</a>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="analysis.html">Analysis</a>
+            <a href="coach.html">Coach</a>
+            <a href="puzzles.html">Puzzles</a>
+            <a href="lessons.html">Lessons</a>
+            <a href="history.html">Game History</a>
+            <a href="openings.html" class="active">Opening Explorer</a>
+            <a href="friends.html">Friends</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+        <a href="../index.html">Log Out</a>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-header">
+            <h1>Opening Explorer</h1>
+            <p>Explore your opening repertoire and performance.</p>
+        </header>
+
+        <section class="card">
+            <h2>Search Openings</h2>
+            <input type="text" id="opening-search"
+                placeholder="Search an opening, e.g. Caro-Kann">
+            <button id="search-opening" class="primary-button">
+                Search
+            </button>
+        </section>
+
+        <section class="card">
+            <h2>Your Opening Distribution</h2>
+            <div id="opening-distribution">
+                Your opening distribution chart will appear here.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Opening Performance</h2>
+            <div id="opening-results">
+                <p>Import games to see your opening statistics.</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Opening Details</h2>
+            <div id="opening-details">
+                Select an opening to view its details.
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../js/games.js"></script>
+<script src="../js/openings.js"></script>
+</body>
+</html>

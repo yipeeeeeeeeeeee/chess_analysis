@@ -1,0 +1,234 @@
+/* ==============================
+   GLOBAL VARIABLES
+================================= */
+
+:root {
+    --background: #101827;
+    --background-light: #182336;
+    --background-card: #1e2d42;
+
+    --primary: #4da6ff;
+    --primary-hover: #80bdff;
+
+    --text: #ffffff;
+    --text-muted: #a8b5c7;
+
+    --border: #304158;
+
+    --success: #46c28a;
+    --danger: #e05252;
+
+    --font-main: Arial, sans-serif;
+}
+
+
+/* ==============================
+   RESET
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ==============================
+   BODY
+================================= */
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+
+/* ==============================
+   HEADINGS
+================================= */
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text);
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 3rem;
+}
+
+h2 {
+    font-size: 2.2rem;
+}
+
+h3 {
+    font-size: 1.3rem;
+}
+
+
+/* ==============================
+   PARAGRAPHS
+================================= */
+
+p {
+    color: var(--text-muted);
+}
+
+
+/* ==============================
+   LINKS
+================================= */
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+
+/* ==============================
+   BUTTONS
+================================= */
+
+button,
+.primary-button,
+.secondary-button,
+.nav-button {
+    display: inline-block;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+
+/* Primary Button */
+
+.primary-button {
+    background-color: var(--primary);
+    color: #101827;
+    border: 1px solid var(--primary);
+}
+
+.primary-button:hover {
+    background-color: var(--primary-hover);
+    color: #101827;
+}
+
+
+/* Secondary Button */
+
+.secondary-button {
+    background-color: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.secondary-button:hover {
+    background-color: var(--background-light);
+    border-color: var(--primary);
+    color: var(--text);
+}
+
+
+/* Navigation Button */
+
+.nav-button {
+    background-color: var(--primary);
+    color: #101827;
+    padding: 9px 17px;
+}
+
+.nav-button:hover {
+    background-color: var(--primary-hover);
+    color: #101827;
+}
+
+
+/* ==============================
+   IMAGES
+================================= */
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+
+/* ==============================
+   INPUTS
+================================= */
+
+input,
+textarea,
+select {
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 11px 14px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background-color: var(--background-light);
+    color: var(--text);
+    outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary);
+}
+
+
+/* ==============================
+   CARDS
+================================= */
+
+.card {
+    background-color: var(--background-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+
+/* ==============================
+   UTILITY CLASSES
+================================= */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.muted {
+    color: var(--text-muted);
+}
+
+.hidden {
+    display: none;
+}
+
+
+/* ==============================
+   SELECTION
+================================= */
+
+::selection {
+    background-color: var(--primary);
+    color: #101827;
+}

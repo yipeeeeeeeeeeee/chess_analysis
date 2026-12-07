@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Coach | Chess Analytics</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/coach.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <a href="index.html" class="logo">Chess Analytics</a>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="analysis.html">Analysis</a>
+            <a href="coach.html" class="active">Coach</a>
+            <a href="puzzles.html">Puzzles</a>
+            <a href="lessons.html">Lessons</a>
+            <a href="history.html">Game History</a>
+            <a href="openings.html">Opening Explorer</a>
+            <a href="friends.html">Friends</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+        <a href="../index.html">Log Out</a>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-header">
+            <h1>Personalized Coach</h1>
+            <p>Find patterns in your games and improve your chess.</p>
+        </header>
+
+        <section class="card">
+            <h2>What Should I Work On Today?</h2>
+            <p id="daily-coaching">
+                Your personalized training recommendation will appear here.
+            </p>
+            <button id="daily-coach-button" class="primary-button">
+                Get Recommendation
+            </button>
+        </section>
+
+        <section class="card">
+            <h2>Your Weaknesses</h2>
+            <div id="weakness-list">
+                Import and analyze games to discover recurring weaknesses.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Your Strengths</h2>
+            <div id="strength-list">
+                Your strongest areas will appear here.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Training Recommendations</h2>
+            <div id="coach-recommendations">
+                Recommendations will appear here.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Post-Game Reflection</h2>
+            <label for="game-reflection">What did you learn from your last game?</label>
+            <textarea id="game-reflection" rows="5"
+                placeholder="What went well? What would you change?"></textarea>
+            <button id="save-reflection" class="primary-button">
+                Save Reflection
+            </button>
+        </section>
+    </main>
+</div>
+
+<script src="../js/coach.js"></script>
+</body>
+</html>

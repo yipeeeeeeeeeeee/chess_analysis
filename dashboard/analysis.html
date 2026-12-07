@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Analysis | Chess Analytics</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/analysis.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <a href="index.html" class="logo">Chess Analytics</a>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="analysis.html" class="active">Analysis</a>
+            <a href="coach.html">Coach</a>
+            <a href="puzzles.html">Puzzles</a>
+            <a href="lessons.html">Lessons</a>
+            <a href="history.html">Game History</a>
+            <a href="openings.html">Opening Explorer</a>
+            <a href="friends.html">Friends</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+        <a href="../index.html">Log Out</a>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <h1>Game Analysis</h1>
+            <p>Understand every move you make.</p>
+        </header>
+
+        <section class="card">
+            <h2>Select a Game</h2>
+            <select id="analysis-game">
+                <option value="">Choose a game</option>
+            </select>
+            <button id="analyze-button" class="primary-button">
+                Analyze Game
+            </button>
+        </section>
+
+        <section class="analysis-layout">
+
+            <div class="card">
+                <h2>Chessboard</h2>
+                <div id="chessboard">
+                    Chessboard will appear here.
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Move List</h2>
+                <div id="move-list">
+                    No game selected.
+                </div>
+            </div>
+
+        </section>
+
+        <section class="card">
+            <h2>Game Timeline</h2>
+            <div id="game-timeline">
+                Timeline will appear here.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Evaluation</h2>
+            <div id="evaluation-chart">
+                Evaluation graph will appear here.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Critical Moments</h2>
+            <div id="critical-moments">
+                Critical moments will appear here.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Move Comparison</h2>
+            <div id="move-comparison">
+                Compare your move with the engine's recommendation.
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="../js/games.js"></script>
+<script src="../js/analysis.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/timeline.js"></script>
+<script src="../js/critical-moments.js"></script>
+<script src="../js/move-comparison.js"></script>
+</body>
+</html>
