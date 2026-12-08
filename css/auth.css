@@ -95,3 +95,9 @@
     margin-top: 20px;
     font-size: 0.9rem;
 }
+@media (max-width: 520px) {
+    .auth-header { padding: 18px 6%; }
+    .auth-container { min-height: calc(100vh - 65px); padding: 24px 14px; }
+    .auth-card { padding: 28px 22px; }
+    .auth-heading { font-size: 2rem; }
+}

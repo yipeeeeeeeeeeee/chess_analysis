@@ -1,0 +1,3 @@
+#puzzle-board { max-width: 520px; }
+#puzzle-feedback { min-height: 30px; margin: 12px 0; color: var(--primary); font-weight: 700; text-align: center; }
+#next-puzzle { display: block; margin: 12px auto 0; }

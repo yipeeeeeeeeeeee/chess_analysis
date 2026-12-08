@@ -8,10 +8,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const rating = document.getElementById("rating")?.value;
         const experience = document.getElementById("experience")?.value;
+        const goal = document.getElementById("goal")?.value;
 
         const preferences = {
             rating,
-            experience
+            experience,
+            goal
         };
 
         localStorage.setItem(
@@ -21,6 +23,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         alert("Setup complete!");
 
-window.location.href = "dashboard/index.html";
+        window.location.href = "dashboard/index.html";
     });
 });

@@ -1,0 +1,256 @@
+/* Shared dashboard layout and components */
+:root {
+    --sidebar-width: 250px;
+    --surface: #182336;
+    --surface-raised: #1e2d42;
+    --surface-soft: #22344d;
+}
+
+.dashboard-layout {
+    min-height: 100vh;
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    width: var(--sidebar-width);
+    padding: 28px 18px 22px;
+    overflow-y: auto;
+    background: #0c1422;
+    border-right: 1px solid var(--border);
+}
+
+.sidebar .logo {
+    display: block;
+    margin: 0 10px 34px;
+    color: var(--text);
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.sidebar nav {
+    display: grid;
+    gap: 7px;
+}
+
+.sidebar nav a,
+.sidebar > a:last-child {
+    display: block;
+    padding: 11px 13px;
+    color: var(--text-muted);
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background .18s ease, color .18s ease;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    color: var(--text);
+    background: #1c3552;
+}
+
+.sidebar nav a.active {
+    box-shadow: inset 3px 0 var(--primary);
+}
+
+.sidebar > a:last-child {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.sidebar > a:last-child:hover { color: #ff9292; }
+
+.dashboard-main {
+    width: calc(100% - var(--sidebar-width));
+    max-width: 1600px;
+    min-height: 100vh;
+    margin-left: var(--sidebar-width);
+    padding: 42px clamp(22px, 4vw, 64px) 60px;
+}
+
+.dashboard-header {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.dashboard-header h1 {
+    margin-bottom: 9px;
+    font-size: clamp(2rem, 3vw, 2.7rem);
+    letter-spacing: -1px;
+}
+
+.dashboard-header p { font-size: 1.02rem; }
+
+.dashboard-main > .card,
+.dashboard-main .analysis-layout > .card {
+    margin-bottom: 22px;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+
+.dashboard-main .card h2 {
+    margin-bottom: 17px;
+    font-size: 1.25rem;
+}
+
+.dashboard-main .card p { margin-bottom: 12px; }
+
+.dashboard-main input:not([type="checkbox"]),
+.dashboard-main select,
+.dashboard-main textarea {
+    width: 100%;
+    max-width: 560px;
+    margin: 7px 0 15px;
+}
+
+.dashboard-main textarea { resize: vertical; min-height: 120px; }
+.dashboard-main button { margin: 7px 8px 5px 0; border: 0; }
+.dashboard-main .secondary-button { border: 1px solid var(--border); }
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 24px;
+}
+
+.stats-grid .card {
+    min-height: 130px;
+    padding: 22px;
+    background: linear-gradient(145deg, #1e3048, #172438);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.stats-grid .card h2 {
+    margin-bottom: 15px;
+    color: var(--text-muted);
+    font-size: .92rem;
+    font-weight: 600;
+}
+
+.stats-grid .card p {
+    color: var(--text);
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+#daily-recommendation {
+    padding: 18px;
+    background: var(--surface-soft);
+    border-left: 3px solid var(--primary);
+    border-radius: 8px;
+}
+
+#opening-chart,
+#player-dna,
+#recent-games,
+#game-history,
+#opening-distribution,
+#opening-results,
+#opening-details,
+#friend-list,
+#leaderboard,
+#challenges,
+#shared-games,
+#weakness-list,
+#strength-list,
+#coach-recommendations,
+#personal-puzzles,
+#puzzle-progress,
+#completed-lessons,
+#account-list,
+#critical-moments,
+#move-comparison,
+#evaluation-chart,
+#game-timeline,
+#move-list {
+    min-height: 70px;
+    padding: 14px;
+    color: var(--text-muted);
+    background: rgba(8, 17, 30, .35);
+    border: 1px dashed #3a506c;
+    border-radius: 9px;
+}
+
+.lesson-item {
+    margin: 14px 0;
+    padding: 19px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+.lesson-item h3 { margin-bottom: 8px; }
+.lesson-item p { margin-bottom: 12px; }
+
+.dashboard-main label {
+    display: block;
+    margin: 12px 0 5px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.dashboard-main input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin-right: 8px;
+    accent-color: var(--primary);
+    vertical-align: middle;
+}
+
+#settings-status { margin-top: 12px; color: var(--success); }
+#chessboard, #puzzle-board {
+    display: grid;
+    place-items: center;
+    width: min(100%, 480px);
+    aspect-ratio: 1;
+    margin: 10px auto;
+    color: var(--text-muted);
+    background: repeating-conic-gradient(#d9e1eb 0% 25%, #52647a 0% 50%) 50% / 50px 50px;
+    border: 5px solid #31445d;
+    border-radius: 5px;
+    text-align: center;
+}
+
+@media (max-width: 1050px) {
+    :root { --sidebar-width: 210px; }
+    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        padding: 16px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+    }
+    .sidebar .logo { margin: 0 0 13px; }
+    .sidebar nav {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding-bottom: 7px;
+    }
+    .sidebar nav a { flex: 0 0 auto; white-space: nowrap; padding: 9px 11px; }
+    .sidebar nav a.active { box-shadow: inset 0 -3px var(--primary); }
+    .sidebar > a:last-child { margin-top: 8px; padding: 8px 0 0; }
+    .dashboard-main { width: 100%; margin-left: 0; padding: 26px 16px 40px; }
+    .dashboard-header { margin-bottom: 22px; }
+    .dashboard-main > .card,
+    .dashboard-main .analysis-layout > .card { padding: 19px; }
+}
+
+@media (max-width: 440px) {
+    .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stats-grid .card { min-height: 112px; padding: 15px; }
+    .stats-grid .card p { font-size: 1.55rem; }
+}

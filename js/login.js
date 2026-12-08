@@ -21,6 +21,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         alert("Login successful!");
 
-window.location.href = "dashboard/index.html";
+        window.location.href = "dashboard/index.html";
     });
 });
