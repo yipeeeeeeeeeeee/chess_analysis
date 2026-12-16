@@ -1,177 +1,166 @@
 document.addEventListener("DOMContentLoaded", () => {
     const importButton = document.getElementById("import-games");
     const loadMoreButton = document.getElementById("load-more-games");
+    const clearButton = document.getElementById("clear-games");
     const usernameInput = document.getElementById("chess-username");
     const status = document.getElementById("import-status");
     const gameHistory = document.getElementById("game-history");
     const platformSelect = document.getElementById("game-platform");
     const resultFilter = document.getElementById("result-filter");
-    const clearButton = document.getElementById("clear-games");
+    const platformFilter = document.getElementById("platform-filter");
+    const openingFilter = document.getElementById("opening-filter");
 
     if (!importButton || !usernameInput || !gameHistory || !status) return;
 
-    let importedGames = JSON.parse(
-        localStorage.getItem("lichessGames") || "[]"
-    );
+    const PAGE_SIZE = 20;
+    let importedGames = [];
+    let currentUsername = "";
+    let currentPlatform = "lichess";
+    let nextUntil = 0;
+    let hasMore = true;
+    let isLoading = false;
 
-    let currentUsername =
-    localStorage.getItem("lichessUsername") || "";
+    function storageKey(platform, username, suffix) {
+        return `chessHistory:${platform}:${username.toLowerCase()}:${suffix}`;
+    }
 
-    let nextUntil = Number(
-        localStorage.getItem("lichessNextUntil") || 0
-    );
+    function loadAccountGames(platform, username) {
+        const key = storageKey(platform, username, "games");
+        try {
+            importedGames = JSON.parse(localStorage.getItem(key) || "[]");
+            if (!Array.isArray(importedGames)) importedGames = [];
+        } catch {
+            importedGames = [];
+        }
+        nextUntil = Number(localStorage.getItem(storageKey(platform, username, "nextUntil")) || 0);
+        hasMore = localStorage.getItem(storageKey(platform, username, "hasMore")) !== "false";
+        currentPlatform = platform;
+        currentUsername = username;
+    }
 
-    let hasMore = localStorage.getItem("lichessHasMore") !== "false";
+    function saveAccountGames() {
+        if (!currentUsername) return;
+        localStorage.setItem(storageKey(currentPlatform, currentUsername, "games"), JSON.stringify(importedGames));
+        localStorage.setItem(storageKey(currentPlatform, currentUsername, "nextUntil"), String(nextUntil));
+        localStorage.setItem(storageKey(currentPlatform, currentUsername, "hasMore"), String(hasMore));
+    }
 
-    function saveGames() {
-        localStorage.setItem(
-            "lichessGames",
-            JSON.stringify(importedGames)
-        );
+    function getVisibleGames() {
+        const result = resultFilter?.value || "all";
+        const platform = platformFilter?.value || "all";
+        const opening = (openingFilter?.value || "").trim().toLowerCase();
 
-        localStorage.setItem("lichessNextUntil", nextUntil);
-        localStorage.setItem("lichessHasMore", hasMore);
+        return importedGames.filter(game => {
+            const resultMatches = result === "all" || game.result.toLowerCase() === result;
+            const platformMatches = platform === "all" || game.platform.toLowerCase() === platform;
+            const openingMatches = !opening || game.opening.toLowerCase().includes(opening);
+            return resultMatches && platformMatches && openingMatches;
+        }).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     }
 
     function renderGames() {
-        gameHistory.innerHTML = "";
+        gameHistory.replaceChildren();
+        const visibleGames = getVisibleGames();
 
-        const filter = resultFilter?.value || "all";
-
-        const visibleGames = importedGames.filter(game =>
-            filter === "all" || game.result.toLowerCase() === filter.toLowerCase()
-        );
-
-        if (visibleGames.length === 0) {
-            gameHistory.textContent = "No games to display.";
+        if (!visibleGames.length) {
+            const empty = document.createElement("p");
+            empty.textContent = importedGames.length
+                ? "No games match those filters."
+                : "No games imported for this account yet.";
+            gameHistory.appendChild(empty);
         }
 
         visibleGames.forEach(game => {
-            const card = document.createElement("div");
+            const card = document.createElement("article");
             card.className = "game-card";
 
             const title = document.createElement("h3");
             title.textContent = `${game.white} vs ${game.black}`;
 
             const details = document.createElement("p");
-            details.textContent =
-                `${game.result} · ${game.opening} · ${game.speed}`;
+            details.textContent = `${game.result} · ${game.opening} · ${game.speed} · ${game.platform}`;
 
             const date = document.createElement("p");
-            date.textContent = game.date;
+            date.textContent = game.date || "Date unavailable";
 
             const link = document.createElement("a");
-            link.href = `https://lichess.org/${encodeURIComponent(game.id)}`;
+            link.href = game.url || `https://lichess.org/${encodeURIComponent(game.id)}`;
             link.target = "_blank";
             link.rel = "noopener noreferrer";
-            link.textContent = "View on Lichess";
+            link.textContent = `View on ${game.platform}`;
 
             card.append(title, details, date, link);
             gameHistory.appendChild(card);
         });
 
         if (loadMoreButton) {
-            loadMoreButton.disabled = !hasMore;
-            loadMoreButton.textContent = hasMore
-                ? "Load More Games"
-                : "No More Games";
+            loadMoreButton.disabled = isLoading || !hasMore || currentPlatform !== "lichess";
+            loadMoreButton.textContent = hasMore ? "Load More Games" : "No More Games";
         }
+        importButton.disabled = isLoading;
+        if (clearButton) clearButton.disabled = isLoading || importedGames.length === 0;
     }
 
     async function fetchGames(loadMore = false) {
         const username = usernameInput.value.trim();
-        if (username.toLowerCase() !== currentUsername.toLowerCase()) {
-        importedGames = [];
-        nextUntil = 0;
-        hasMore = true;
-        currentUsername = username;
-
-        localStorage.setItem("lichessUsername", username);
-        saveGames();
-        renderGames();
-}
+        const platform = (platformSelect?.value || "lichess").toLowerCase();
 
         if (!username) {
-            status.textContent = "Enter a Lichess username first.";
+            status.textContent = "Enter your chess username first.";
+            usernameInput.focus();
             return;
         }
 
-        if (platformSelect && platformSelect.value !== "lichess") {
-            status.textContent = "Select Lichess as the platform.";
+        if (platform !== "lichess") {
+            status.textContent = "Chess.com importing isn't connected yet. Choose Lichess for now.";
             return;
+        }
+
+        if (isLoading) return;
+
+        if (username.toLowerCase() !== currentUsername.toLowerCase() || platform !== currentPlatform) {
+            loadAccountGames(platform, username);
+            renderGames();
         }
 
         if (loadMore && !hasMore) return;
 
-        importButton.disabled = true;
-        if (loadMoreButton) loadMoreButton.disabled = true;
-
-        status.textContent = loadMore
-            ? "Loading older games..."
-            : "Importing your games...";
+        isLoading = true;
+        status.textContent = loadMore ? "Loading older games..." : "Importing your games...";
+        renderGames();
 
         try {
-            let url =
-                `https://lichess.org/api/games/user/${encodeURIComponent(username)}` +
-                "?max=20&opening=true&moves=true&sort=dateDesc";
-
-            if (loadMore && nextUntil) {
-                url += `&until=${nextUntil}`;
-            }
+            let url = `https://lichess.org/api/games/user/${encodeURIComponent(username)}?max=${PAGE_SIZE}&opening=true&moves=true&sort=dateDesc`;
+            if (loadMore && nextUntil) url += `&until=${nextUntil}`;
 
             const response = await fetch(url, {
-                headers: {
-                    Accept: "application/x-ndjson"
-                }
+                headers: { Accept: "application/x-ndjson" }
             });
 
-            if (!response.ok) {
-                throw new Error(
-                    response.status === 404
-                        ? "Lichess username not found."
-                        : `Lichess returned an error (${response.status}).`
-                );
+            if (response.status === 429) {
+                throw new Error("Lichess rate limit reached. Please wait a minute before trying again.");
             }
+            if (response.status === 404) throw new Error("Lichess username not found.");
+            if (!response.ok) throw new Error(`Lichess returned an error (${response.status}).`);
 
             const responseText = await response.text();
+            const games = responseText.split("\n").filter(line => line.trim()).map(line => JSON.parse(line));
 
-            const games = responseText
-                .split("\n")
-                .filter(line => line.trim() !== "")
-                .map(line => JSON.parse(line));
-
-            if (games.length === 0) {
+            if (!games.length) {
                 hasMore = false;
-                saveGames();
-                renderGames();
-                status.textContent = "You've imported all available games!";
+                saveAccountGames();
+                status.textContent = "You've imported all available games.";
                 return;
             }
 
             const formattedGames = games.map(game => {
-                const white = game.players.white;
-                const black = game.players.black;
-
-                const whiteName =
-                    white.user?.name || white.name || "Unknown";
-
-                const blackName =
-                    black.user?.name || black.name || "Unknown";
-
-                const isWhite =
-                    whiteName.toLowerCase() === username.toLowerCase();
-
+                const white = game.players?.white || {};
+                const black = game.players?.black || {};
+                const whiteName = white.user?.name || white.name || "Unknown";
+                const blackName = black.user?.name || black.name || "Unknown";
+                const isWhite = whiteName.toLowerCase() === username.toLowerCase();
                 const playerColor = isWhite ? "white" : "black";
-
-                let result = "Unknown";
-
-                if (!game.winner) {
-                    result = "Draw";
-                } else if (game.winner === playerColor) {
-                    result = "Win";
-                } else {
-                    result = "Loss";
-                }
+                const result = !game.winner ? "Draw" : game.winner === playerColor ? "Win" : "Loss";
 
                 return {
                     id: game.id,
@@ -179,60 +168,76 @@ document.addEventListener("DOMContentLoaded", () => {
                     white: whiteName,
                     black: blackName,
                     result,
-                    createdAt: game.createdAt,
-                    date: new Date(game.createdAt).toLocaleDateString(),
+                    createdAt: game.createdAt || 0,
+                    date: game.createdAt ? new Date(game.createdAt).toLocaleDateString() : "Date unavailable",
                     opening: game.opening?.name || "Unknown opening",
                     speed: game.speed || "Unknown",
                     moves: game.moves || "",
-                    pgn: game.pgn || ""
+                    pgn: game.pgn || "",
+                    url: `https://lichess.org/${encodeURIComponent(game.id)}`
                 };
             });
 
+            const existingIds = new Set(importedGames.map(game => game.id));
             let addedCount = 0;
-
-            formattedGames.forEach(game => {
-                const alreadyExists = importedGames.some(
-                    oldGame => oldGame.id === game.id
-                );
-
-                if (!alreadyExists) {
+            for (const game of formattedGames) {
+                if (!existingIds.has(game.id)) {
                     importedGames.push(game);
+                    existingIds.add(game.id);
                     addedCount++;
                 }
-            });
+            }
 
-            const oldestGame = Math.min(
-                ...formattedGames.map(game => game.createdAt)
-            );
+            const oldestGame = Math.min(...games.map(game => game.createdAt || Infinity));
+            if (Number.isFinite(oldestGame)) nextUntil = oldestGame - 1;
+            hasMore = games.length === PAGE_SIZE;
 
-            nextUntil = oldestGame - 1;
-            hasMore = games.length === 20;
-
-            saveGames();
-            renderGames();
-
-            status.textContent =
-                `Loaded ${addedCount} new games! You have ${importedGames.length} games saved.`;
-
+            saveAccountGames();
+            status.textContent = `Loaded ${addedCount} new games. ${importedGames.length} total saved for ${username}.`;
         } catch (error) {
-            console.error("Lichess import error:", error);
-            status.textContent =
-                error.message || "Something went wrong while importing games.";
+            console.error("Game import error:", error);
+            status.textContent = error.message || "Something went wrong while importing games.";
         } finally {
-            importButton.disabled = false;
+            isLoading = false;
             renderGames();
         }
     }
 
+    function clearImportedGames() {
+        if (!currentUsername) {
+            status.textContent = "Import games for an account before clearing them.";
+            return;
+        }
+        const confirmed = window.confirm(`Clear imported games for ${currentUsername} on ${currentPlatform}?`);
+        if (!confirmed) return;
+
+        localStorage.removeItem(storageKey(currentPlatform, currentUsername, "games"));
+        localStorage.removeItem(storageKey(currentPlatform, currentUsername, "nextUntil"));
+        localStorage.removeItem(storageKey(currentPlatform, currentUsername, "hasMore"));
+        importedGames = [];
+        nextUntil = 0;
+        hasMore = true;
+        status.textContent = "Imported games cleared for this account.";
+        renderGames();
+    }
+
     importButton.addEventListener("click", () => fetchGames(false));
+    loadMoreButton?.addEventListener("click", () => fetchGames(true));
+    clearButton?.addEventListener("click", clearImportedGames);
+    resultFilter?.addEventListener("change", renderGames);
+    platformFilter?.addEventListener("change", renderGames);
+    openingFilter?.addEventListener("input", renderGames);
 
-    if (loadMoreButton) {
-        loadMoreButton.addEventListener("click", () => fetchGames(true));
-    }
-
-    if (resultFilter) {
-        resultFilter.addEventListener("change", renderGames);
-    }
+    platformSelect?.addEventListener("change", () => {
+        const username = usernameInput.value.trim();
+        if (username) {
+            loadAccountGames(platformSelect.value.toLowerCase(), username);
+            renderGames();
+            status.textContent = platformSelect.value === "lichess"
+                ? `Showing saved Lichess games for ${username}.`
+                : "Chess.com importing isn't connected yet.";
+        }
+    });
 
     renderGames();
 });
