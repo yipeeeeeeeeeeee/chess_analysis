@@ -10,7 +10,6 @@
     <link rel="stylesheet" href="../css/responsive.css">
 </head>
 <body>
-
 <div class="dashboard-layout">
     <aside class="sidebar">
         <a href="index.html" class="logo">Chess Analytics</a>
@@ -38,33 +37,24 @@
             <h2>Import Games</h2>
             <label for="game-platform">Platform</label>
             <select id="game-platform">
-                <option value="chess.com">Chess.com</option>
-                <option value="lichess">Lichess</option>
+                <option value="lichess">Lichess (available)</option>
+                <option value="chess.com">Chess.com (coming later)</option>
             </select>
 
             <label for="chess-username">Chess username</label>
-            <input type="text" id="chess-username"
-                placeholder="Enter your chess username">
+            <input type="text" id="chess-username" autocomplete="off"
+                placeholder="Enter your Lichess username">
 
-            <button id="import-games" class="primary-button">
-                Import Games
-            </button>
-
-            <button id="load-more-games" disabled>
-                Load More Games
-            </button>
-            <button id="clear-games" class="secondary-button">
-                Clear Imported Games
-            </button>
-
-            <p id="import-status">
-                Game importing will be connected to the backend later.
+            <button id="import-games" class="primary-button" type="button">Import Games</button>
+            <button id="load-more-games" type="button" disabled>Load More Games</button>
+            <button id="clear-games" class="secondary-button" type="button" disabled>Clear Imported Games</button>
+            <p id="import-status" role="status" aria-live="polite">
+                Import public Lichess games by username. Your imported games are saved in this browser.
             </p>
         </section>
 
         <section class="card">
             <h2>Filter Games</h2>
-
             <label for="result-filter">Result</label>
             <select id="result-filter">
                 <option value="all">All Results</option>
@@ -76,22 +66,18 @@
             <label for="platform-filter">Platform</label>
             <select id="platform-filter">
                 <option value="all">All Platforms</option>
-                <option value="chess.com">Chess.com</option>
                 <option value="lichess">Lichess</option>
+                <option value="chess.com">Chess.com</option>
             </select>
 
             <label for="opening-filter">Opening</label>
-            <input type="text" id="opening-filter"
-                placeholder="Search openings">
-
-            <div id="game-history">
+            <input type="search" id="opening-filter" placeholder="Search openings">
+            <div id="game-history" aria-live="polite">
                 <p>No games imported yet.</p>
             </div>
         </section>
     </main>
 </div>
-
-<script src="../js/games.js"></script>
 <script src="../js/history.js"></script>
 </body>
 </html>
